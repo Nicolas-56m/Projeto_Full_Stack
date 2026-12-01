@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produto</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="container">
+
+        <header>
+            <h1>Cadastro de Produto</h1>
+            <p>Exemplo de um full stack HTML, CSS, JavaScipt, Node e MySQL</p>
+        </header>
+
+        <section class="card">
+            <h2 id="tituloFormulario">Novo Produto</h2>
+
+            <form id="formProduto">
+                <!-- Campo oculto que guarda o ID a edição -->
+                 <input type="hidden" id="produtoId">
+
+                 <label for="nome">Nome: </label>
+                 <input type="text" id="nome" maxlength="120" required>
+                 
+                 <label for="descricao">Descrição: </label>
+                 <input type="text" id="descricao" required>
+
+                 <div class="botoes">
+                    <button type="submit" id="btnSalvar">Cadastrar Produto</button>
+                    <button type="button" id="btnCancelar" class="secundario" hidden></button>
+                 </div>
+            </form>
+        </section>
+
+        <!-- Área que representa os produtos consultados pela API -->
+         
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
