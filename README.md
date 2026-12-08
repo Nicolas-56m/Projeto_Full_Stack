@@ -4,6 +4,18 @@
 - MySQL (Banco de Dados)
 - Google Chrome
 
+
+
+
+```JSON
+{
+		"id": 18,
+		"nome": "aaa",
+		"descricao": "aaaa",
+		"preco": "0.90",
+		"criado_em": "2026-12-08T17:42:04.000Z"
+	},
+```
 ___
 
 # Testes com Insomnia
