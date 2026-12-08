@@ -59,8 +59,7 @@ ___
 
 ___
 
-## Testes do google Chrome
-
+# Testes com Google Chrome
 ## Teste 1
 ### Tela de Cadastro (Se cadastrando)
 <img width="1560" height="908" alt="Captura de tela 2026-12-08 144057" src="https://github.com/user-attachments/assets/dff19fc6-88ba-470b-a5e2-07463ca37782" />
