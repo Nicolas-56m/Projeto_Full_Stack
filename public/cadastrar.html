@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tela do usuário (Cadastrar)</title>
+
+    <!-- Importa o arquivo de estilos CSS. -->
+    <link rel="stylesheet" href="css/cadastrar.css">
+
+    <!-- Carrega o JavaScript depois que o HTML for interpretado. -->
+    <script src="js/cadastrar.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Cadastramento do Usuário</h1>
+        </header>
+
+        <form>
+            <fieldset>
+                <legend><strong>CADASTRAR</strong></legend><br>
+
+                <fieldset>
+                    <legend><strong>Nome:</strong></legend>
+
+                    <label for="nome"></label>
+                    <input type="text" placeholder="Digite seu nome" id="nome">                    
+                </fieldset><br><br>
+
+                <fieldset>
+                    <legend><strong>E-mail:</strong></legend>
+
+                    <label for="email"></label>
+                    <input type="email" placeholder="Digite seu e-mail" id="email">
+                </fieldset><br><br>
+
+                <fieldset>
+                    <legend><strong>Senha:</strong></legend>
+
+                    <label for="senha"></label>
+                    <input type="password" placeholder="Digite sua senha" id="senha">
+                </fieldset><br><br>
+
+                <button type="submit" onclick="">Cadastrar</button>
+            </fieldset>
+        </form>
+    </main>
+</body>
+</html>
