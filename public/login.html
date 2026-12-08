@@ -1,47 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Tela do usuário (Login)</title>
-
-    <!-- Importa o arquivo de estilos CSS. -->
-    <link rel="stylesheet" href="css/style.css">
-
-    <!-- Carrega o JavaScript depois que o HTML for interpretado. -->
-    <script src="js/script.js" defer></script>
+    <title>Login</title>
+    <link rel="stylesheet" href="css/login.css">
+    <script src="js/login.js" defer></script>
 </head>
 <body>
+
     <main class="container">
-        <header>
-            <h1>Login do Usuário</h1>
-        </header>
+        <section class="caixa1">
+            <h1>Bem-vindo!</h1>
+            <p>Entre na sua conta para continuar.</p>
 
-        <form>
-            <fieldset class="caixa1">
-                <legend><strong>LOGIN</strong></legend>
-                <br>
+            <form id="formLogin">
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Digite seu e-mail"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
 
-                <fieldset>
-                    <legend><strong>E-mail:</strong></legend>
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
 
-                    <label for="email"></label>
-                    <input type="email" placeholder="Digite seu e-mail" id="email">
-                </fieldset>
-                <br><br>
+                <button type="submit">Entrar</button>
 
-                <fieldset>
-                    <legend><strong>Senha:</strong></legend>
+                <p id="mensagem" role="status"></p>
+            </form>
 
-                    <label for="senha"></label>
-                    <input type="password" placeholder="Digite sua senha" id="senha">
-                </fieldset><br><br>
-
-                <button type="submit" onclick="">Fazer Login</button>
-            </fieldset>
-        </form>
+            <p class="link-cadastro">
+                Ainda não tem conta?
+                <a href="cadastrar.html">Cadastre-se</a>
+            </p>
+        </section>
     </main>
-    
+
 </body>
 </html>

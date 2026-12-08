@@ -1,41 +1,58 @@
-// Carrega as variaveis do arquivo .env antes de iniciar a aplicacao
-require('dotenv').config();
+require("dotenv").config();
 
-// Importar o Express, responsavel pelo servidor HTTP
-const express = require('express');
+const express = require("express");
+const cors = require("cors");
+const path = require("path");
 
-// Importa o CORS para permitir requisicoes do Front-End em outras origens.
-const cors = require('cors');
+const db = require("./config/database.js");
 
-// Importa as rotas de produtos.
-const produtoRoutes = require('./routes/produtoRoutes.js');
-const usuarioRoutes = require('./routes/usuarioRoutes.js');
+const produtoRoutes = require("./routes/produtoRoutes.js");
+const usuarioRoutes = require("./routes/usuarioRoutes.js");
 
-// cria a aplicacao Express
-const app = express()
+const app = express();
 
-// Permite requisições de origens diferentes durante o desenvolvimento
 app.use(cors());
-
-// Permite que o servidor interprete corpos de requisicoes em JSON
 app.use(express.json());
 
-// Disponibiliza os arquivos HTML, CSS E JS da pasta public
-app.use(express.static('public'));
+// Página inicial: login
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "login.html"));
+});
 
-// Define o caminho base da API para todas as rotas de produtos;
-app.use('/api/produtos', produtoRoutes);
-app.use('/api/usuarios', usuarioRoutes);
+// Arquivos do frontend
+app.use(express.static(path.join(__dirname, "public")));
 
-//Rota simples para verificar se a API esta funcionando.
-app.get('/api', (req, res) => {
-    res.json({mensagem: 'API de produtos funcionando!'})
-})
+// Rotas da API
+app.use("/api/produtos", produtoRoutes);
+app.use("/api/usuarios", usuarioRoutes);
 
-//define a porta pelo .env ou utiliza a 3000 como padrão
+// Verifica se a API está funcionando
+app.get("/api", (req, res) => {
+    res.json({
+        mensagem: "API funcionando!"
+    });
+});
+
+// Porta do servidor
 const PORT = process.env.PORT || 3000;
 
-//Inicia o servidor e mostra o endereco no terminal
-app.listen(PORT, () => {
-    console.log(`Servidor rodando em http://localhost:${PORT}`);
-})
+// Testa o MySQL antes de iniciar o servidor
+const iniciarServidor = async () => {
+    try {
+        const conexao = await db.getConnection();
+
+        console.log("MySQL conectado com sucesso!");
+
+        conexao.release();
+
+        app.listen(PORT, () => {
+            console.log(`Servidor rodando em http://localhost:${PORT}`);
+        });
+
+    } catch (erro) {
+        console.error("Erro ao conectar ao MySQL:", erro.message);
+        process.exit(1);
+    }
+};
+
+iniciarServidor();
